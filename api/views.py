@@ -1,7 +1,11 @@
 from django.shortcuts import render
 
-# Create your views here.
+# FOR CONCENTRIC API VIEWS
+from rest_framework import generics
+from .models import Book
+from .serializers import BookSerializer
 
+# Create your apiview views here.
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -33,14 +37,14 @@ class BookCreateAPIView(APIView):
         
 
 
-#####  api view here  #####    
+#######  api view here  #######  
     
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-
-from .models import Book
 from .serializers import BookSerializer
+from .models import Book
+
 
 
 class BookCreateAPIView(APIView):
@@ -77,7 +81,29 @@ class BookCreateAPIView(APIView):
             status=status.HTTP_200_OK
         )
         
-######## generic api view############
+    # DELETE - Delete Book
+    def delete(self, request, pk):
+
+        try:
+            book = Book.objects.get(id=pk)
+            book.delete()
+
+            return Response(
+                {
+                    "message": "Book deleted successfully"
+                },
+                status=status.HTTP_200_OK
+            )
+
+        except Book.DoesNotExist:
+            return Response(
+                {
+                    "message": "Book not found"
+                },
+                status=status.HTTP_404_NOT_FOUND
+            )
+        
+######## generic api view  ############
 
 from rest_framework import generics, mixins
 from .models import Book
@@ -100,4 +126,31 @@ class BookListRetrieveAPIView(
             return self.retrieve(request, *args, **kwargs)
 
         return self.list(request, *args, **kwargs)
+    
+####### concetric apis view ########
+
+### ListAPIView ####
+class BookListAPIView(generics.ListAPIView):
+
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer
+    
+
+#### create apis view ####(craete book)
+class BookCreateAPIView(generics.CreateAPIView):
+
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer
+    
+### . RetrieveAPIView – Get a single book###
+class BookRetrieveAPIView(generics.RetrieveAPIView):
+
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer
+    
+##### UpdateAPIView -Update a book ######
+class BookUpdateAPIView(generics.UpdateAPIView):
+
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer
   

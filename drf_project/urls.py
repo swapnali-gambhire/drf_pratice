@@ -18,9 +18,20 @@ from django.contrib import admin
 from django.urls import path
 from api.views import BookCreateAPIView
 
+##### for concentric view here ##### 
+from api.views import BookListAPIView,BookCreateAPIView,BookRetrieveAPIView,BookUpdateAPIView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # api view here###
     path('books/create/', BookCreateAPIView.as_view(), name='book-create'),
     path('books/list/', BookCreateAPIView.as_view(), name='book-create'),
+    path('books/<int:pk>/', BookCreateAPIView.as_view()),
+    
+    #### concentric apis view #######
+    path('books/', BookListAPIView.as_view()),
+    path('books/',BookCreateAPIView.as_view()),
+    path('books/<int:pk>/', BookRetrieveAPIView.as_view()),
+    path('books/update/<int:pk>/', BookUpdateAPIView.as_view()),
 ]
